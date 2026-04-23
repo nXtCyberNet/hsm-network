@@ -1,0 +1,19 @@
+{
+  "node_id": "pico-01",
+  "private_key_hex": "PUT_YOUR_PICO_ED25519_PRIVATE_KEY_HEX_HERE",
+  "allow_insecure_dev_sign": false,
+  "button_pin": 14,
+  "button_active_low": true,
+  "button_pull_up": true,
+  "tamper_pin": 15,
+  "tamper_active_low": true,
+  "tamper_pull_up": true,
+  "approval_timeout_ms": 30000,
+  "transport_poll_ms": 100,
+  "oled_enabled": true,
+  "oled_sda_pin": 0,
+  "oled_scl_pin": 1,
+  "oled_i2c_id": 0,
+  "oled_width": 128,
+  "oled_height": 64
+}

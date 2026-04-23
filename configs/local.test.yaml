@@ -1,0 +1,10 @@
+server:
+  fsp_listen: ":18280"
+  http_listen: ":18290"
+  database_path: "data/chain.test.db"
+security:
+  server_private_key: "6fd1a8c6ab51c844a81049229c24144173400cfdc65d2a3a98d9f63c24f523b982ca11f6a15a44f5fc302b6e5f26481440433cf620303a67695fce74290ad40f"
+  pico_public_key: "61bcd2824938f7f996a7c903ea1f65d1e2a67ae67b25bd140d15cbbd6c61777a"
+runtime:
+  max_frame_size: 1048576
+  sign_timeout_ms: 15000

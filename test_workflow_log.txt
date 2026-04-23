@@ -1,0 +1,130 @@
+========================================
+> Build project binaries
+========================================
+(No output / Success)
+
+========================================
+> Start Server (background)
+========================================
+Server started on ports 18280/18290
+
+========================================
+> Start Hardware Signer / Raspberry Pi (background)
+========================================
+Raspberry Pi 4 Signer connected
+
+========================================
+> Check System Status (API)
+========================================
+{
+    "signer_connected":  true,
+    "status":  "NORMAL",
+    "watchers":  0
+}
+
+========================================
+> Send Test Events (POST /api/event)
+========================================
+Sent event type test_event from automated-tester: Block Index 1
+Sent event type sensor_data from esp32-01: Block Index 2
+Sent event type sensor_data from esp32-01: Block Index 3
+Sent event type status_update from phone-client: Block Index 4
+
+========================================
+> Verify cryptographic chain (GET /api/verify)
+========================================
+{
+    "ok":  true,
+    "checked":  4,
+    "status":  "NORMAL",
+    "violations":  [
+
+                   ]
+}
+
+========================================
+> Fetch final stored blocks (GET /api/blocks)
+========================================
+{
+    "value":  [
+                  {
+                      "index":  1,
+                      "ts":  1776970193,
+                      "event":  {
+                                    "type":  "test_event",
+                                    "from":  "automated-tester",
+                                    "desc":  "Hello from the Pi4 End-to-End Workflow!",
+                                    "sensor_id":  "test-01"
+                                },
+                      "event_hash":  "121aada3236580748f5a3a0701708d65a3ca77e06f7fdb8522e077f166cbbd69",
+                      "prev_hash":  "",
+                      "req_counter":  1,
+                      "nonce":  "8c2b80167fc99f90b82a9abb",
+                      "signature":  "093c459daa77da683136fa1acebf7edfe8ad2319319afd8bdffa23e69670fda1662304c968060ca5f7a92c7c2574561d6b058e2fd98756b9ab32d0ce9bb56b0b",
+                      "signer":  "pico",
+                      "verified":  true,
+                      "block_hash":  "8ecbaf649a697170ad8183079b48086c51f0c5e16445a1f1f9d11bb22215d744"
+                  },
+                  {
+                      "index":  2,
+                      "ts":  1776970193,
+                      "event":  {
+                                    "type":  "sensor_data",
+                                    "from":  "esp32-01",
+                                    "desc":  "Sensor reading 1",
+                                    "sensor_id":  "esp32-01"
+                                },
+                      "event_hash":  "94d9579f14b7095725d91a4733c4171684f4c2a0d7a342e101285265b46858a6",
+                      "prev_hash":  "8ecbaf649a697170ad8183079b48086c51f0c5e16445a1f1f9d11bb22215d744",
+                      "req_counter":  2,
+                      "nonce":  "326e7e4fe3d8e9cb19de435d",
+                      "signature":  "b756caf02d2fa68ad789480d3ccfa988b2db91de060a0febd514fa9248c522e333a8e5d7ff7c07c31b47771fbd7b41a1efb6e729869cad9dd840f70c49f79403",
+                      "signer":  "pico",
+                      "verified":  true,
+                      "block_hash":  "876fe09709c3c361fc452fe35e8c94491e82a550074a3626ef1dd22db33d5be7"
+                  },
+                  {
+                      "index":  3,
+                      "ts":  1776970194,
+                      "event":  {
+                                    "type":  "sensor_data",
+                                    "from":  "esp32-01",
+                                    "desc":  "Sensor reading 2",
+                                    "sensor_id":  "esp32-01"
+                                },
+                      "event_hash":  "0796b0d7e133401bd9a1eb9c802203497cb7ffede49a9777242e9a46211939cb",
+                      "prev_hash":  "876fe09709c3c361fc452fe35e8c94491e82a550074a3626ef1dd22db33d5be7",
+                      "req_counter":  3,
+                      "nonce":  "b9b602d112c8041959be3d71",
+                      "signature":  "984db4a88be61986e417f9e6a23f741a92217fb75928cc245ede4387bd27becf98806a37db1b817236e3f99f5c87f84860e750348309f99513dc49d20139b504",
+                      "signer":  "pico",
+                      "verified":  true,
+                      "block_hash":  "8516442ee27f729f44d49398a4aa6dec7543dccfcc9eceee7be82baf50e9e039"
+                  },
+                  {
+                      "index":  4,
+                      "ts":  1776970194,
+                      "event":  {
+                                    "type":  "status_update",
+                                    "from":  "phone-client",
+                                    "desc":  "User checked in",
+                                    "sensor_id":  "phone-client"
+                                },
+                      "event_hash":  "43de8bf33b39a727680037eadd081834af002f599aae62983190a205ef800f48",
+                      "prev_hash":  "8516442ee27f729f44d49398a4aa6dec7543dccfcc9eceee7be82baf50e9e039",
+                      "req_counter":  4,
+                      "nonce":  "991492f293e35f11970137ec",
+                      "signature":  "03f7db36d9acdf741174bd35b9c64e937b69a1915e5f4fcc160ab9be11ed4c5eb81d1ffd67c40b262337a9b39a666495bd9c1d8acf8074b77b972cdac9734b02",
+                      "signer":  "pico",
+                      "verified":  true,
+                      "block_hash":  "23d7eb12a44b9c9e939cc950af40d54c990c1e946da205bf6df5bcf854709605"
+                  }
+              ],
+    "Count":  4
+}
+
+========================================
+> Cleanup Background Processes
+========================================
+Test complete, processes stopped
+

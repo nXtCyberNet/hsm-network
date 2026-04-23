@@ -1,0 +1,8 @@
+bin/
+data/
+*.db
+*.sqlite
+*.sqlite3
+*.log
+configs/local.dev.yaml
+configs/local.dev.env
