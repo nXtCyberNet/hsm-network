@@ -1,0 +1,15 @@
+server:
+  fsp_listen: ":8080"
+  http_listen: ":8090"
+  database_path: "data/chain.db"
+
+security:
+  server_private_key: ""
+  pico_public_key: ""
+  allowed_client_public_keys:
+    phone: []
+    esp32: []
+
+runtime:
+  max_frame_size: 1048576
+  sign_timeout_ms: 15000

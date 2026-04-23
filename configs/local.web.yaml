@@ -1,0 +1,17 @@
+server:
+  fsp_listen: ":18180"
+  http_listen: ":18190"
+  database_path: "data/chain.web.db"
+
+security:
+  server_private_key: "6fd1a8c6ab51c844a81049229c24144173400cfdc65d2a3a98d9f63c24f523b982ca11f6a15a44f5fc302b6e5f26481440433cf620303a67695fce74290ad40f"
+  pico_public_key: "61bcd2824938f7f996a7c903ea1f65d1e2a67ae67b25bd140d15cbbd6c61777a"
+  allowed_client_public_keys:
+    phone:
+      - "2732ca1cac5f106f6c5bce59f4a096870a68dfb2b779acafbf5c3d4965025ee7"
+    esp32:
+      - "f00e21f17410ede92df55990d029aba875028d08f7838c5bae4850f164a92437"
+
+runtime:
+  max_frame_size: 1048576
+  sign_timeout_ms: 15000

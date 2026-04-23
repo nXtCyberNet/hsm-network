@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ForgeSentinel Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero">
+        <h1>ForgeSentinel v1.0</h1>
+        <p>Web Client + Hardware-rooted trust dashboard</p>
+      </header>
+
+      <section class="status-row">
+        <div id="chainStatus" class="badge badge-neutral">Loading status...</div>
+        <div id="signerStatus" class="badge badge-neutral">Signer unknown</div>
+        <button id="verifyBtn">Verify Chain</button>
+      </section>
+
+      <section class="grid two">
+        <article class="card">
+          <h2>Server Connection</h2>
+          <label class="field">
+            <span>Backend URL</span>
+            <input id="backendUrlInput" type="text" placeholder="http://192.168.1.100:8090" />
+          </label>
+          <div class="actions">
+            <button id="saveBackendBtn" type="button">Connect</button>
+          </div>
+          <p id="backendOutput" class="mini-output">Connect to a remote FSP node.</p>
+        </article>
+
+        <article class="card">
+          <h2>Identity</h2>
+          <label class="field">
+            <span>Node ID</span>
+            <input id="nodeIdInput" type="text" placeholder="web-user-01" />
+          </label>
+          <div class="actions">
+            <button id="saveIdentityBtn" type="button">Save Identity</button>
+          </div>
+          <p id="identityOutput" class="mini-output">Set your node ID to send/receive as a web user.</p>
+        </article>
+
+        <article class="card" style="grid-column: 1 / -1">
+          <h2>Optional E2E Keys</h2>
+          <div class="actions">
+            <button id="generateKeysBtn" type="button">Generate X25519 Key Pair</button>
+            <button id="registerKeyBtn" type="button">Register Public Key</button>
+          </div>
+          <p id="keyOutput" class="mini-output">No local E2E key pair loaded.</p>
+          <details>
+            <summary>Show Public Key</summary>
+            <pre id="publicKeyOutput" class="inline-pre"></pre>
+          </details>
+        </article>
+      </section>
+
+      <section class="card">
+        <h2>Send Message</h2>
+        <div class="grid two">
+          <label class="field">
+            <span>Message Type</span>
+            <select id="messageModeSelect">
+              <option value="public">Public Event</option>
+              <option value="private">Private (E2E)</option>
+            </select>
+          </label>
+
+          <label id="recipientField" class="field hidden">
+            <span>Recipient Node ID</span>
+            <input id="recipientIdInput" type="text" placeholder="user-b" />
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Message</span>
+          <textarea id="messageInput" rows="3" placeholder="Write message or event details"></textarea>
+        </label>
+
+        <div class="actions">
+          <button id="sendMessageBtn" type="button">Send</button>
+        </div>
+        <p id="sendOutput" class="mini-output">Ready.</p>
+      </section>
+
+      <section class="card">
+        <h2>Verification</h2>
+        <pre id="verifyOutput">Press "Verify Chain" to run signature and hash-link checks.</pre>
+      </section>
+
+      <section class="card">
+        <div class="viz-head">
+          <h2>Chain Visualizer</h2>
+          <label class="field compact-field">
+            <span>Window</span>
+            <select id="vizRangeSelect">
+              <option value="20">Last 20</option>
+              <option value="50" selected>Last 50</option>
+              <option value="120">Last 120</option>
+              <option value="all">All</option>
+            </select>
+          </label>
+        </div>
+        <p id="chainSummary" class="mini-output">Loading chain graph...</p>
+        <div class="viz-wrap">
+          <svg id="chainSvg" viewBox="0 0 1000 250" role="img" aria-label="Chain hash-link visualizer"></svg>
+          <p id="chainEmpty" class="mini-output hidden">No blocks yet.</p>
+        </div>
+        <pre id="chainDetails" class="inline-pre">Select a node to inspect block and hash-link details.</pre>
+      </section>
+
+      <section class="card">
+        <h2>Live Blocks</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Time</th>
+                <th>Type</th>
+                <th>Source</th>
+                <th>Recipient</th>
+                <th>Content</th>
+                <th>Verified</th>
+              </tr>
+            </thead>
+            <tbody id="blocksBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
+
