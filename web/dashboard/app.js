@@ -1,4 +1,19 @@
 const blocksBody = document.getElementById("blocksBody");
+// --- Encryption Timeline Mermaid Render ---
+window.addEventListener("DOMContentLoaded", () => {
+  if (window.mermaid) {
+    window.mermaid.initialize({ startOnLoad: false });
+    const el = document.getElementById("mermaidTimeline");
+    if (el) {
+      window.mermaid.render("encryptionTimelineSvg", el.textContent, (svgCode) => {
+        el.outerHTML = svgCode;
+      });
+    }
+  } else {
+    const fallback = document.getElementById("mermaidFallback");
+    if (fallback) fallback.style.display = "block";
+  }
+});
 const chainStatus = document.getElementById("chainStatus");
 const signerStatus = document.getElementById("signerStatus");
 const verifyBtn = document.getElementById("verifyBtn");
@@ -58,7 +73,11 @@ const textEncoder = new TextEncoder();
 const textDecoder = new TextDecoder();
 
 function getApiBase() {
-  return state.backendUrl ? state.backendUrl.replace(/\/+$/, "") : "";
+  if (state.backendUrl) {
+    return state.backendUrl.replace(/\/+$/, "");
+  }
+  const defaultPort = location.port === "3000" || location.port === "" ? ":18290" : `:${location.port}`;
+  return `${location.protocol}//${location.hostname}${defaultPort}`;
 }
 
 function getWsBase() {
@@ -67,7 +86,8 @@ function getWsBase() {
     return url.replace(/^http/, "ws");
   }
   const protocol = location.protocol === "https:" ? "wss:" : "ws:";
-  return `${protocol}//${location.host}`;
+  const defaultPort = location.port === "3000" || location.port === "" ? ":18290" : `:${location.port}`;
+  return `${protocol}//${location.hostname}${defaultPort}`;
 }
 
 function setChainStatus(status) {

@@ -1,0 +1,12 @@
+server:
+  fsp_listen: "0.0.0.0:18280"
+  http_listen: "0.0.0.0:18290"
+  database_path: "data/chain.rp4.db"
+
+security:
+  server_private_key: "8fec85a9d94ea2ec17088cf1c0498d583b98c25d691819ae9ab25f4a691a6fb1b10479fe210330002812fee8290c9ab34324e27447e450b8aac1e33a99d4f105"
+  pico_public_key: "df6c94d76939c296f64fc2da16d956a30a14d6b3d6f5df4cb959abdab0007649"
+
+runtime:
+  max_frame_size: 1048576
+  sign_timeout_ms: 15000

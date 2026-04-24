@@ -134,9 +134,38 @@
           </table>
         </div>
       </section>
+      <section class="card">
+        <h2>Encryption Workflow Timeline</h2>
+        <div id="encryptionTimeline">
+          <!-- Mermaid diagram will be rendered here -->
+          <pre class="mermaid" id="mermaidTimeline">
+sequenceDiagram
+    participant Sender
+    participant Server
+    participant Recipient
+
+    Sender->>Sender: Generate X25519 key pair
+    Sender->>Server: Register public key
+    Recipient->>Server: Register public key
+
+    Sender->>Server: Fetch recipient public key
+    Sender->>Sender: Encrypt message (X25519 + AES-GCM)
+    Sender->>Server: Send encrypted event (ciphertext, nonce, ephemeral pubkey, etc.)
+
+    Server->>Server: Store encrypted event
+    Server->>Recipient: Relay encrypted event
+
+    Recipient->>Recipient: Decrypt with private key
+    Recipient->>Recipient: Read plaintext message
+          </pre>
+          <p id="mermaidFallback" style="display:none;color:#ffb347;">If the diagram does not render, please enable JavaScript or use a browser that supports Mermaid.js.</p>
+        </div>
+      </section>
     </main>
 
     <script src="app.js"></script>
+    <!-- Mermaid.js for diagrams -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.0/dist/mermaid.min.js"></script>
   </body>
 </html>
 
